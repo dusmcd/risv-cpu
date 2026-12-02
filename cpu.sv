@@ -182,6 +182,7 @@ module cpu(input logic clk, input logic rst, input logic[17:0] io_in, output log
   regfile regfile(
     .clk(clk),
     .we(regwrite_WB),
+    .we2(regwrite_WB_odd),
     .readaddr1(rs1),
     .readaddr2(rs2),
     .readaddr3(rs1_odd),
@@ -222,7 +223,7 @@ module cpu(input logic clk, input logic rst, input logic[17:0] io_in, output log
     else if (regsel_WB == 2'd3) writedata_WB = {20'b0, PC_EX};
     else writedata_WB = 32'b0;
 
-    if (regsel_WB_odd == 2'b0) writedata_WB_odd = io_WB_odd
+    if (regsel_WB_odd == 2'b0) writedata_WB_odd = io_WB_odd;
     else if (regsel_WB_odd == 2'b01) writedata_WB_odd = upper_imm_WB_odd;
     else if (regsel_WB_odd == 2'b10) writedata_WB_odd = alu_output_WB_odd;
     else if (regsel_WB_odd == 2'd3) writedata_WB_odd = {20'b0, PC_EX};

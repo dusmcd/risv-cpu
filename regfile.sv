@@ -6,6 +6,7 @@ module regfile (
 
 	input [0:0 ] clk,		/* clock */
 	input [0:0 ] we,		/* write enable */
+  input logic we2,
 	input [4:0 ] readaddr1,		/* read address 1 */
 	input [4:0 ] readaddr2,		/* read address 2 */
   input [4:0 ] readaddr3,
@@ -18,8 +19,8 @@ module regfile (
 /**** outputs ****************************************************************/
 
 	output logic [31:0] readdata1,	/* read data 1 */
-	output logic [31:0] readdata2		/* read data 2 */
-	output logic [31:0] readdata3		/* read data 3 */
+	output logic [31:0] readdata2,		/* read data 2 */
+	output logic [31:0] readdata3,		/* read data 3 */
 	output logic [31:0] readdata4		/* read data 4 */
 );
 
@@ -27,6 +28,7 @@ logic [31:0] mem[31:0];
 
 always_ff @(posedge clk) begin
 	if (we) mem[writeaddr] <= writedata;
+  if (we2) mem[writeaddr2] <= writedata2;
 end
 
 always_comb begin
@@ -52,7 +54,7 @@ always_comb begin
 	if (readaddr4 == 5'd0) readdata4 = 32'd0;
   else if (we && readaddr4 == writeaddr) readdata4 = writedata;
 	else if (we && readaddr4 == writeaddr2) readdata4 = writedata2;
-	else readdata3 = mem[readaddr4];
+	else readdata4 = mem[readaddr4];
 
 
 end
