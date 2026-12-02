@@ -1,7 +1,7 @@
 module cpu(input logic clk, input logic rst, input logic[17:0] io_in, output logic [31:0] io_out);
   logic[63:0] instruction_mem [2047:0];
   logic[63:0] instruction_EX;
-  initial $readmemh("hexcode.txt", instruction_mem);
+  initial $readmemh("vliw_hexcode.txt", instruction_mem);
 
   logic[11:0] PC_FETCH;
   logic[11:0] PC_EX;
