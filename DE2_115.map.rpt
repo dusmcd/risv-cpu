@@ -1,5 +1,5 @@
 Analysis & Synthesis report for DE2_115
-Wed Dec  2 16:48:49 2026
+Wed Dec  2 18:37:39 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
 
 
@@ -21,15 +21,17 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
  13. Multiplexer Restructuring Statistics (Restructuring Performed)
  14. Parameter Settings for Inferred Entity Instance: cpu:cpu|alu:alu|lpm_mult:Mult1
  15. Parameter Settings for Inferred Entity Instance: cpu:cpu|alu:alu|lpm_mult:Mult0
- 16. lpm_mult Parameter Settings by Entity Instance
- 17. Port Connectivity Checks: "cpu:cpu|alu:alu2"
- 18. Port Connectivity Checks: "cpu:cpu|alu:alu"
- 19. Port Connectivity Checks: "cpu:cpu|control_unit:control_unit2"
- 20. Port Connectivity Checks: "cpu:cpu|instr_decode:decoder2"
- 21. Port Connectivity Checks: "cpu:cpu|instr_decode:decoder"
- 22. Post-Synthesis Netlist Statistics for Top Partition
- 23. Elapsed Time Per Partition
- 24. Analysis & Synthesis Messages
+ 16. Parameter Settings for Inferred Entity Instance: cpu:cpu|alu:alu2|lpm_mult:Mult1
+ 17. Parameter Settings for Inferred Entity Instance: cpu:cpu|alu:alu2|lpm_mult:Mult0
+ 18. lpm_mult Parameter Settings by Entity Instance
+ 19. Port Connectivity Checks: "cpu:cpu|alu:alu2"
+ 20. Port Connectivity Checks: "cpu:cpu|alu:alu"
+ 21. Port Connectivity Checks: "cpu:cpu|control_unit:control_unit2"
+ 22. Port Connectivity Checks: "cpu:cpu|instr_decode:decoder2"
+ 23. Port Connectivity Checks: "cpu:cpu|instr_decode:decoder"
+ 24. Post-Synthesis Netlist Statistics for Top Partition
+ 25. Elapsed Time Per Partition
+ 26. Analysis & Synthesis Messages
 
 
 
@@ -55,19 +57,19 @@ refer to the applicable agreement for further details.
 +--------------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Wed Dec  2 16:48:49 2026           ;
+; Analysis & Synthesis Status        ; Successful - Wed Dec  2 18:37:39 2026           ;
 ; Quartus Prime Version              ; 18.1.0 Build 625 09/12/2018 SJ Standard Edition ;
 ; Revision Name                      ; DE2_115                                         ;
 ; Top-level Entity Name              ; top                                             ;
 ; Family                             ; Cyclone IV E                                    ;
-; Total logic elements               ; 3,971                                           ;
-;     Total combinational functions  ; 2,955                                           ;
-;     Dedicated logic registers      ; 1,242                                           ;
-; Total registers                    ; 1242                                            ;
+; Total logic elements               ; 7,008                                           ;
+;     Total combinational functions  ; 6,453                                           ;
+;     Dedicated logic registers      ; 1,316                                           ;
+; Total registers                    ; 1316                                            ;
 ; Total pins                         ; 108                                             ;
 ; Total virtual pins                 ; 0                                               ;
 ; Total memory bits                  ; 0                                               ;
-; Embedded Multiplier 9-bit elements ; 16                                              ;
+; Embedded Multiplier 9-bit elements ; 32                                              ;
 ; Total PLLs                         ; 0                                               ;
 +------------------------------------+-------------------------------------------------+
 
@@ -172,12 +174,12 @@ refer to the applicable agreement for further details.
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
 ;     Processor 2            ;   0.1%      ;
-;     Processor 3            ;   0.0%      ;
-;     Processor 4            ;   0.0%      ;
-;     Processor 5            ;   0.0%      ;
-;     Processor 6            ;   0.0%      ;
-;     Processor 7            ;   0.0%      ;
-;     Processor 8            ;   0.0%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
+;     Processor 5            ;   0.1%      ;
+;     Processor 6            ;   0.1%      ;
+;     Processor 7            ;   0.1%      ;
+;     Processor 8            ;   0.1%      ;
 +----------------------------+-------------+
 
 
@@ -210,56 +212,62 @@ refer to the applicable agreement for further details.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimated Total logic elements              ; 3,971          ;
+; Estimated Total logic elements              ; 7,008          ;
 ;                                             ;                ;
-; Total combinational functions               ; 2955           ;
+; Total combinational functions               ; 6453           ;
 ; Logic element usage by number of LUT inputs ;                ;
-;     -- 4 input functions                    ; 2225           ;
-;     -- 3 input functions                    ; 569            ;
-;     -- <=2 input functions                  ; 161            ;
+;     -- 4 input functions                    ; 5048           ;
+;     -- 3 input functions                    ; 1193           ;
+;     -- <=2 input functions                  ; 212            ;
 ;                                             ;                ;
 ; Logic elements by mode                      ;                ;
-;     -- normal mode                          ; 2599           ;
-;     -- arithmetic mode                      ; 356            ;
+;     -- normal mode                          ; 5806           ;
+;     -- arithmetic mode                      ; 647            ;
 ;                                             ;                ;
-; Total registers                             ; 1242           ;
-;     -- Dedicated logic registers            ; 1242           ;
+; Total registers                             ; 1316           ;
+;     -- Dedicated logic registers            ; 1316           ;
 ;     -- I/O registers                        ; 0              ;
 ;                                             ;                ;
 ; I/O pins                                    ; 108            ;
 ;                                             ;                ;
-; Embedded Multiplier 9-bit elements          ; 16             ;
+; Embedded Multiplier 9-bit elements          ; 32             ;
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
-; Maximum fan-out                             ; 1215           ;
-; Total fan-out                               ; 14960          ;
-; Average fan-out                             ; 3.38           ;
+; Maximum fan-out                             ; 1289           ;
+; Total fan-out                               ; 28658          ;
+; Average fan-out                             ; 3.57           ;
 +---------------------------------------------+----------------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                          ;
-+---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------+--------------+--------------+
-; Compilation Hierarchy Node            ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                         ; Entity Name  ; Library Name ;
-+---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------+--------------+--------------+
-; |top                                  ; 2955 (59)           ; 1242 (51)                 ; 0           ; 16           ; 0       ; 8         ; 108  ; 0            ; |top                                                        ; top          ; work         ;
-;    |cpu:cpu|                          ; 2840 (952)          ; 1191 (167)                ; 0           ; 16           ; 0       ; 8         ; 0    ; 0            ; |top|cpu:cpu                                                ; cpu          ; work         ;
-;       |alu:alu|                       ; 907 (736)           ; 0 (0)                     ; 0           ; 16           ; 0       ; 8         ; 0    ; 0            ; |top|cpu:cpu|alu:alu                                        ; alu          ; work         ;
-;          |lpm_mult:Mult0|             ; 79 (0)              ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu|lpm_mult:Mult0                         ; lpm_mult     ; work         ;
-;             |mult_7dt:auto_generated| ; 79 (79)             ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu|lpm_mult:Mult0|mult_7dt:auto_generated ; mult_7dt     ; work         ;
-;          |lpm_mult:Mult1|             ; 92 (0)              ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu|lpm_mult:Mult1                         ; lpm_mult     ; work         ;
-;             |mult_46t:auto_generated| ; 92 (92)             ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu|lpm_mult:Mult1|mult_46t:auto_generated ; mult_46t     ; work         ;
-;       |control_unit:control_unit|     ; 157 (157)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:cpu|control_unit:control_unit                      ; control_unit ; work         ;
-;       |regfile:regfile|               ; 824 (824)           ; 1024 (1024)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:cpu|regfile:regfile                                ; regfile      ; work         ;
-;    |hexdriver:driver1|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver1                                      ; hexdriver    ; work         ;
-;    |hexdriver:driver2|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver2                                      ; hexdriver    ; work         ;
-;    |hexdriver:driver3|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver3                                      ; hexdriver    ; work         ;
-;    |hexdriver:driver4|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver4                                      ; hexdriver    ; work         ;
-;    |hexdriver:driver5|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver5                                      ; hexdriver    ; work         ;
-;    |hexdriver:driver6|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver6                                      ; hexdriver    ; work         ;
-;    |hexdriver:driver7|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver7                                      ; hexdriver    ; work         ;
-;    |hexdriver:driver8|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver8                                      ; hexdriver    ; work         ;
-+---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------+--------------+--------------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                           ;
++---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------+--------------+--------------+
+; Compilation Hierarchy Node            ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                          ; Entity Name  ; Library Name ;
++---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------+--------------+--------------+
+; |top                                  ; 6453 (59)           ; 1316 (51)                 ; 0           ; 32           ; 0       ; 16        ; 108  ; 0            ; |top                                                         ; top          ; work         ;
+;    |cpu:cpu|                          ; 6338 (1848)         ; 1265 (241)                ; 0           ; 32           ; 0       ; 16        ; 0    ; 0            ; |top|cpu:cpu                                                 ; cpu          ; work         ;
+;       |alu:alu2|                      ; 848 (677)           ; 0 (0)                     ; 0           ; 16           ; 0       ; 8         ; 0    ; 0            ; |top|cpu:cpu|alu:alu2                                        ; alu          ; work         ;
+;          |lpm_mult:Mult0|             ; 79 (0)              ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu2|lpm_mult:Mult0                         ; lpm_mult     ; work         ;
+;             |mult_7dt:auto_generated| ; 79 (79)             ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu2|lpm_mult:Mult0|mult_7dt:auto_generated ; mult_7dt     ; work         ;
+;          |lpm_mult:Mult1|             ; 92 (0)              ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu2|lpm_mult:Mult1                         ; lpm_mult     ; work         ;
+;             |mult_46t:auto_generated| ; 92 (92)             ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu2|lpm_mult:Mult1|mult_46t:auto_generated ; mult_46t     ; work         ;
+;       |alu:alu|                       ; 931 (760)           ; 0 (0)                     ; 0           ; 16           ; 0       ; 8         ; 0    ; 0            ; |top|cpu:cpu|alu:alu                                         ; alu          ; work         ;
+;          |lpm_mult:Mult0|             ; 79 (0)              ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu|lpm_mult:Mult0                          ; lpm_mult     ; work         ;
+;             |mult_7dt:auto_generated| ; 79 (79)             ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu|lpm_mult:Mult0|mult_7dt:auto_generated  ; mult_7dt     ; work         ;
+;          |lpm_mult:Mult1|             ; 92 (0)              ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu|lpm_mult:Mult1                          ; lpm_mult     ; work         ;
+;             |mult_46t:auto_generated| ; 92 (92)             ; 0 (0)                     ; 0           ; 8            ; 0       ; 4         ; 0    ; 0            ; |top|cpu:cpu|alu:alu|lpm_mult:Mult1|mult_46t:auto_generated  ; mult_46t     ; work         ;
+;       |control_unit:control_unit2|    ; 59 (59)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:cpu|control_unit:control_unit2                      ; control_unit ; work         ;
+;       |control_unit:control_unit|     ; 144 (144)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:cpu|control_unit:control_unit                       ; control_unit ; work         ;
+;       |regfile:regfile|               ; 2508 (2508)         ; 1024 (1024)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|cpu:cpu|regfile:regfile                                 ; regfile      ; work         ;
+;    |hexdriver:driver1|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver1                                       ; hexdriver    ; work         ;
+;    |hexdriver:driver2|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver2                                       ; hexdriver    ; work         ;
+;    |hexdriver:driver3|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver3                                       ; hexdriver    ; work         ;
+;    |hexdriver:driver4|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver4                                       ; hexdriver    ; work         ;
+;    |hexdriver:driver5|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver5                                       ; hexdriver    ; work         ;
+;    |hexdriver:driver6|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver6                                       ; hexdriver    ; work         ;
+;    |hexdriver:driver7|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver7                                       ; hexdriver    ; work         ;
+;    |hexdriver:driver8|                ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top|hexdriver:driver8                                       ; hexdriver    ; work         ;
++---------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------+--------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
@@ -269,168 +277,67 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; Statistic                             ; Number Used ;
 +---------------------------------------+-------------+
 ; Simple Multipliers (9-bit)            ; 0           ;
-; Simple Multipliers (18-bit)           ; 8           ;
+; Simple Multipliers (18-bit)           ; 16          ;
 ; Embedded Multiplier Blocks            ; --          ;
-; Embedded Multiplier 9-bit elements    ; 16          ;
-; Signed Embedded Multipliers           ; 1           ;
-; Unsigned Embedded Multipliers         ; 5           ;
-; Mixed Sign Embedded Multipliers       ; 2           ;
+; Embedded Multiplier 9-bit elements    ; 32          ;
+; Signed Embedded Multipliers           ; 2           ;
+; Unsigned Embedded Multipliers         ; 10          ;
+; Mixed Sign Embedded Multipliers       ; 4           ;
 ; Variable Sign Embedded Multipliers    ; 0           ;
 ; Dedicated Input Shift Register Chains ; 0           ;
 +---------------------------------------+-------------+
 Note: number of Embedded Multiplier Blocks used is only available after a successful fit.
 
 
-+----------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                               ;
-+-----------------------------------------+----------------------------------------+
-; Register name                           ; Reason for Removal                     ;
-+-----------------------------------------+----------------------------------------+
-; cpu:cpu|io_WB_odd[18..31]               ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|io_WB[18..31]                   ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|upper_imm_WB_odd[0..11]         ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|upper_imm_WB[0..11]             ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|io_WB_odd[3]                    ; Merged with cpu:cpu|io_WB[3]           ;
-; cpu:cpu|io_WB_odd[2]                    ; Merged with cpu:cpu|io_WB[2]           ;
-; cpu:cpu|io_WB_odd[1]                    ; Merged with cpu:cpu|io_WB[1]           ;
-; cpu:cpu|io_WB_odd[0]                    ; Merged with cpu:cpu|io_WB[0]           ;
-; cpu:cpu|io_WB_odd[7]                    ; Merged with cpu:cpu|io_WB[7]           ;
-; cpu:cpu|io_WB_odd[6]                    ; Merged with cpu:cpu|io_WB[6]           ;
-; cpu:cpu|io_WB_odd[5]                    ; Merged with cpu:cpu|io_WB[5]           ;
-; cpu:cpu|io_WB_odd[4]                    ; Merged with cpu:cpu|io_WB[4]           ;
-; cpu:cpu|io_WB_odd[11]                   ; Merged with cpu:cpu|io_WB[11]          ;
-; cpu:cpu|io_WB_odd[10]                   ; Merged with cpu:cpu|io_WB[10]          ;
-; cpu:cpu|io_WB_odd[9]                    ; Merged with cpu:cpu|io_WB[9]           ;
-; cpu:cpu|io_WB_odd[8]                    ; Merged with cpu:cpu|io_WB[8]           ;
-; cpu:cpu|io_WB_odd[15]                   ; Merged with cpu:cpu|io_WB[15]          ;
-; cpu:cpu|io_WB_odd[14]                   ; Merged with cpu:cpu|io_WB[14]          ;
-; cpu:cpu|io_WB_odd[13]                   ; Merged with cpu:cpu|io_WB[13]          ;
-; cpu:cpu|io_WB_odd[12]                   ; Merged with cpu:cpu|io_WB[12]          ;
-; cpu:cpu|io_WB_odd[17]                   ; Merged with cpu:cpu|io_WB[17]          ;
-; cpu:cpu|io_WB_odd[16]                   ; Merged with cpu:cpu|io_WB[16]          ;
-; cpu:cpu|instruction_EX[2,3,5,6,15..31]  ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|upper_imm_WB_odd[15..31]        ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|instruction_EX[7..14]           ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|regsel_WB_odd[0]                ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|writeaddr_WB_odd[0..4]          ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|stall_EX_odd                    ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|upper_imm_WB_odd[12..14]        ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|regsel_WB_odd[1]                ; Stuck at VCC due to stuck port data_in ;
-; cpu:cpu|alu_output_WB_odd[0..31]        ; Stuck at GND due to stuck port data_in ;
-; cpu:cpu|instruction_EX[1,4,32,33]       ; Merged with cpu:cpu|instruction_EX[0]  ;
-; Total Number of Removed Registers = 163 ;                                        ;
-+-----------------------------------------+----------------------------------------+
++-----------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                ;
++----------------------------------------+------------------------------------------+
+; Register name                          ; Reason for Removal                       ;
++----------------------------------------+------------------------------------------+
+; cpu:cpu|io_WB_odd[18..31]              ; Stuck at GND due to stuck port data_in   ;
+; cpu:cpu|io_WB[18..31]                  ; Stuck at GND due to stuck port data_in   ;
+; cpu:cpu|upper_imm_WB_odd[0..11]        ; Stuck at GND due to stuck port data_in   ;
+; cpu:cpu|upper_imm_WB[0..11]            ; Stuck at GND due to stuck port data_in   ;
+; cpu:cpu|io_WB_odd[3]                   ; Merged with cpu:cpu|io_WB[3]             ;
+; cpu:cpu|io_WB_odd[2]                   ; Merged with cpu:cpu|io_WB[2]             ;
+; cpu:cpu|io_WB_odd[1]                   ; Merged with cpu:cpu|io_WB[1]             ;
+; cpu:cpu|io_WB_odd[0]                   ; Merged with cpu:cpu|io_WB[0]             ;
+; cpu:cpu|io_WB_odd[7]                   ; Merged with cpu:cpu|io_WB[7]             ;
+; cpu:cpu|io_WB_odd[6]                   ; Merged with cpu:cpu|io_WB[6]             ;
+; cpu:cpu|io_WB_odd[5]                   ; Merged with cpu:cpu|io_WB[5]             ;
+; cpu:cpu|io_WB_odd[4]                   ; Merged with cpu:cpu|io_WB[4]             ;
+; cpu:cpu|io_WB_odd[11]                  ; Merged with cpu:cpu|io_WB[11]            ;
+; cpu:cpu|io_WB_odd[10]                  ; Merged with cpu:cpu|io_WB[10]            ;
+; cpu:cpu|io_WB_odd[9]                   ; Merged with cpu:cpu|io_WB[9]             ;
+; cpu:cpu|io_WB_odd[8]                   ; Merged with cpu:cpu|io_WB[8]             ;
+; cpu:cpu|io_WB_odd[15]                  ; Merged with cpu:cpu|io_WB[15]            ;
+; cpu:cpu|io_WB_odd[14]                  ; Merged with cpu:cpu|io_WB[14]            ;
+; cpu:cpu|io_WB_odd[13]                  ; Merged with cpu:cpu|io_WB[13]            ;
+; cpu:cpu|io_WB_odd[12]                  ; Merged with cpu:cpu|io_WB[12]            ;
+; cpu:cpu|io_WB_odd[17]                  ; Merged with cpu:cpu|io_WB[17]            ;
+; cpu:cpu|io_WB_odd[16]                  ; Merged with cpu:cpu|io_WB[16]            ;
+; cpu:cpu|instruction_EX[3,6,11]         ; Stuck at GND due to stuck port data_in   ;
+; cpu:cpu|writeaddr_WB_odd[4]            ; Stuck at GND due to stuck port data_in   ;
+; cpu:cpu|stall_EX_odd                   ; Stuck at GND due to stuck port data_in   ;
+; cpu:cpu|instruction_EX[61,63]          ; Merged with cpu:cpu|instruction_EX[60]   ;
+; cpu:cpu|instruction_EX[1,4,32,33]      ; Merged with cpu:cpu|instruction_EX[0]    ;
+; cpu:cpu|instruction_EX[35]             ; Merged with cpu:cpu|instruction_EX[34]   ;
+; cpu:cpu|upper_imm_WB_odd[29,30]        ; Merged with cpu:cpu|upper_imm_WB_odd[26] ;
+; cpu:cpu|upper_imm_WB[29,31]            ; Merged with cpu:cpu|upper_imm_WB[28]     ;
+; cpu:cpu|instruction_EX[2]              ; Merged with cpu:cpu|instruction_EX[19]   ;
+; cpu:cpu|instruction_EX[29,30]          ; Merged with cpu:cpu|instruction_EX[26]   ;
+; Total Number of Removed Registers = 89 ;                                          ;
++----------------------------------------+------------------------------------------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------+
-; Removed Registers Triggering Further Register Optimizations                                                                                   ;
-+------------------------------+---------------------------+------------------------------------------------------------------------------------+
-; Register name                ; Reason for Removal        ; Registers Removed due to This Register                                             ;
-+------------------------------+---------------------------+------------------------------------------------------------------------------------+
-; cpu:cpu|instruction_EX[20]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[20], cpu:cpu|stall_EX_odd, cpu:cpu|alu_output_WB_odd[14], ;
-;                              ; due to stuck port data_in ; cpu:cpu|alu_output_WB_odd[13], cpu:cpu|alu_output_WB_odd[12],                      ;
-;                              ;                           ; cpu:cpu|alu_output_WB_odd[17]                                                      ;
-; cpu:cpu|instruction_EX[19]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[19], cpu:cpu|alu_output_WB_odd[15],                       ;
-;                              ; due to stuck port data_in ; cpu:cpu|alu_output_WB_odd[16]                                                      ;
-; cpu:cpu|instruction_EX[2]    ; Stuck at GND              ; cpu:cpu|regsel_WB_odd[0], cpu:cpu|regsel_WB_odd[1]                                 ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[27]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[27]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[18]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[18]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[17]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[17]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[16]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[16]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[15]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[15]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[21]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[21]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[22]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[22]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[23]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[23]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[24]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[24]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[25]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[25]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[26]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[26]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[11] ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[11]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[28]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[28]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[29]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[29]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[30]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[30]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[14]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[14]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[13]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[13]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[12]   ; Stuck at GND              ; cpu:cpu|upper_imm_WB_odd[12]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[11]   ; Stuck at GND              ; cpu:cpu|writeaddr_WB_odd[4]                                                        ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[10]   ; Stuck at GND              ; cpu:cpu|writeaddr_WB_odd[3]                                                        ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[9]    ; Stuck at GND              ; cpu:cpu|writeaddr_WB_odd[2]                                                        ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[8]    ; Stuck at GND              ; cpu:cpu|writeaddr_WB_odd[1]                                                        ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|instruction_EX[7]    ; Stuck at GND              ; cpu:cpu|writeaddr_WB_odd[0]                                                        ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[31]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[31]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[19]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[19]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[20]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[20]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[21]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[21]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[22]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[22]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[23]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[23]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[24]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[24]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[25]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[25]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[26]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[26]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[27]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[27]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[28]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[28]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[29]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[29]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[30]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[30]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|io_WB_odd[18]        ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[18]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[0]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[0]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[1]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[1]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[2]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[2]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[3]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[3]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[4]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[4]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[5]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[5]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[6]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[6]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[7]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[7]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[8]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[8]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[9]  ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[9]                                                       ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-; cpu:cpu|upper_imm_WB_odd[10] ; Stuck at GND              ; cpu:cpu|alu_output_WB_odd[10]                                                      ;
-;                              ; due to stuck port data_in ;                                                                                    ;
-+------------------------------+---------------------------+------------------------------------------------------------------------------------+
++-------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                     ;
++----------------------------+---------------------------+----------------------------------------+
+; Register name              ; Reason for Removal        ; Registers Removed due to This Register ;
++----------------------------+---------------------------+----------------------------------------+
+; cpu:cpu|instruction_EX[11] ; Stuck at GND              ; cpu:cpu|writeaddr_WB_odd[4]            ;
+;                            ; due to stuck port data_in ;                                        ;
++----------------------------+---------------------------+----------------------------------------+
 
 
 +------------------------------------------------------+
@@ -438,9 +345,9 @@ Note: number of Embedded Multiplier Blocks used is only available after a succes
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 1242  ;
-; Number of registers using Synchronous Clear  ; 33    ;
-; Number of registers using Synchronous Load   ; 0     ;
+; Total registers                              ; 1316  ;
+; Number of registers using Synchronous Clear  ; 49    ;
+; Number of registers using Synchronous Load   ; 5     ;
 ; Number of registers using Asynchronous Clear ; 0     ;
 ; Number of registers using Asynchronous Load  ; 0     ;
 ; Number of registers using Clock Enable       ; 1068  ;
@@ -463,21 +370,48 @@ Note: number of Embedded Multiplier Blocks used is only available after a succes
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                      ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------+
-; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[0][24]         ;
-; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top|cpu:cpu|regwrite_WB                        ;
-; 17:1               ; 11 bits   ; 121 LEs       ; 33 LEs               ; 88 LEs                 ; Yes        ; |top|cpu:cpu|PC_FETCH[2]                        ;
-; 4:1                ; 14 bits   ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |top|cpu:cpu|writedata_WB[30]                   ;
-; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |top|cpu:cpu|writedata_WB[14]                   ;
-; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top|cpu:cpu|control_unit:control_unit|aluop[3] ;
-; 5:1                ; 12 bits   ; 36 LEs        ; 24 LEs               ; 12 LEs                 ; No         ; |top|cpu:cpu|writedata_WB[4]                    ;
-; 35:1               ; 32 bits   ; 736 LEs       ; 736 LEs              ; 0 LEs                  ; No         ; |top|cpu:cpu|regfile:regfile|readdata1[10]      ;
-; 36:1               ; 32 bits   ; 768 LEs       ; 736 LEs              ; 32 LEs                 ; No         ; |top|cpu:cpu|comb                               ;
-; 17:1               ; 7 bits    ; 77 LEs        ; 70 LEs               ; 7 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[22]                      ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |top|cpu:cpu|regsel_WB_odd[1]                   ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[0][12]         ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[1][24]         ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[2][7]          ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[3][19]         ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[4][1]          ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[5][16]         ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[6][7]          ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[7][0]          ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[8][7]          ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[9][9]          ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[10][30]        ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[11][11]        ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[12][29]        ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[13][26]        ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[14][18]        ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |top|cpu:cpu|regfile:regfile|mem[15][29]        ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top|cpu:cpu|regsel_WB[0]                       ;
+; 17:1               ; 11 bits   ; 121 LEs       ; 33 LEs               ; 88 LEs                 ; Yes        ; |top|cpu:cpu|PC_FETCH[4]                        ;
+; 16:1               ; 7 bits    ; 70 LEs        ; 70 LEs               ; 0 LEs                  ; Yes        ; |top|cpu:cpu|alu_output_WB_odd[23]              ;
+; 15:1               ; 8 bits    ; 80 LEs        ; 72 LEs               ; 8 LEs                  ; Yes        ; |top|cpu:cpu|alu_output_WB_odd[9]               ;
+; 16:1               ; 4 bits    ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; Yes        ; |top|cpu:cpu|alu_output_WB_odd[7]               ;
+; 17:1               ; 4 bits    ; 44 LEs        ; 40 LEs               ; 4 LEs                  ; Yes        ; |top|cpu:cpu|alu_output_WB_odd[25]              ;
+; 17:1               ; 2 bits    ; 22 LEs        ; 20 LEs               ; 2 LEs                  ; Yes        ; |top|cpu:cpu|alu_output_WB_odd[2]               ;
+; 18:1               ; 2 bits    ; 24 LEs        ; 22 LEs               ; 2 LEs                  ; Yes        ; |top|cpu:cpu|alu_output_WB_odd[28]              ;
+; 4:1                ; 14 bits   ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |top|cpu:cpu|writedata_WB_odd[26]               ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |top|cpu:cpu|writedata_WB_odd[12]               ;
+; 4:1                ; 14 bits   ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |top|cpu:cpu|writedata_WB[19]                   ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |top|cpu:cpu|writedata_WB[17]                   ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top|cpu:cpu|control_unit:control_unit|aluop[2] ;
+; 5:1                ; 12 bits   ; 36 LEs        ; 24 LEs               ; 12 LEs                 ; No         ; |top|cpu:cpu|writedata_WB_odd[3]                ;
+; 5:1                ; 12 bits   ; 36 LEs        ; 24 LEs               ; 12 LEs                 ; No         ; |top|cpu:cpu|writedata_WB[11]                   ;
+; 35:1               ; 32 bits   ; 736 LEs       ; 736 LEs              ; 0 LEs                  ; No         ; |top|cpu:cpu|regfile:regfile|readdata1[2]       ;
+; 35:1               ; 32 bits   ; 736 LEs       ; 736 LEs              ; 0 LEs                  ; No         ; |top|cpu:cpu|regfile:regfile|readdata3[16]      ;
+; 36:1               ; 32 bits   ; 768 LEs       ; 768 LEs              ; 0 LEs                  ; No         ; |top|cpu:cpu|comb                               ;
+; 36:1               ; 32 bits   ; 768 LEs       ; 768 LEs              ; 0 LEs                  ; No         ; |top|cpu:cpu|comb                               ;
+; 17:1               ; 7 bits    ; 77 LEs        ; 70 LEs               ; 7 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[17]                      ;
 ; 16:1               ; 8 bits    ; 80 LEs        ; 72 LEs               ; 8 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[13]                      ;
-; 17:1               ; 4 bits    ; 44 LEs        ; 40 LEs               ; 4 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[7]                       ;
-; 18:1               ; 4 bits    ; 48 LEs        ; 40 LEs               ; 8 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[24]                      ;
-; 18:1               ; 2 bits    ; 24 LEs        ; 20 LEs               ; 4 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[2]                       ;
-; 19:1               ; 2 bits    ; 24 LEs        ; 22 LEs               ; 2 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[28]                      ;
+; 17:1               ; 4 bits    ; 44 LEs        ; 40 LEs               ; 4 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[6]                       ;
+; 18:1               ; 4 bits    ; 48 LEs        ; 40 LEs               ; 8 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[25]                      ;
+; 18:1               ; 2 bits    ; 24 LEs        ; 20 LEs               ; 4 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[3]                       ;
+; 19:1               ; 2 bits    ; 24 LEs        ; 22 LEs               ; 2 LEs                  ; No         ; |top|cpu:cpu|alu:alu|R[29]                      ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------+
 
 
@@ -551,35 +485,127 @@ Note: In order to hide this table in the UI and the text report file, please set
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
-+------------------------------------------------------------------------+
-; lpm_mult Parameter Settings by Entity Instance                         ;
-+---------------------------------------+--------------------------------+
-; Name                                  ; Value                          ;
-+---------------------------------------+--------------------------------+
-; Number of entity instances            ; 2                              ;
-; Entity Instance                       ; cpu:cpu|alu:alu|lpm_mult:Mult1 ;
-;     -- LPM_WIDTHA                     ; 32                             ;
-;     -- LPM_WIDTHB                     ; 32                             ;
-;     -- LPM_WIDTHP                     ; 64                             ;
-;     -- LPM_REPRESENTATION             ; SIGNED                         ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                             ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                             ;
-;     -- USE_EAB                        ; OFF                            ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                           ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                             ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                             ;
-; Entity Instance                       ; cpu:cpu|alu:alu|lpm_mult:Mult0 ;
-;     -- LPM_WIDTHA                     ; 32                             ;
-;     -- LPM_WIDTHB                     ; 32                             ;
-;     -- LPM_WIDTHP                     ; 64                             ;
-;     -- LPM_REPRESENTATION             ; UNSIGNED                       ;
-;     -- INPUT_A_IS_CONSTANT            ; NO                             ;
-;     -- INPUT_B_IS_CONSTANT            ; NO                             ;
-;     -- USE_EAB                        ; OFF                            ;
-;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                           ;
-;     -- INPUT_A_FIXED_VALUE            ; Bx                             ;
-;     -- INPUT_B_FIXED_VALUE            ; Bx                             ;
-+---------------------------------------+--------------------------------+
++-------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: cpu:cpu|alu:alu2|lpm_mult:Mult1    ;
++------------------------------------------------+--------------+---------------------+
+; Parameter Name                                 ; Value        ; Type                ;
++------------------------------------------------+--------------+---------------------+
+; AUTO_CARRY_CHAINS                              ; ON           ; AUTO_CARRY          ;
+; IGNORE_CARRY_BUFFERS                           ; OFF          ; IGNORE_CARRY        ;
+; AUTO_CASCADE_CHAINS                            ; ON           ; AUTO_CASCADE        ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF          ; IGNORE_CASCADE      ;
+; LPM_WIDTHA                                     ; 32           ; Untyped             ;
+; LPM_WIDTHB                                     ; 32           ; Untyped             ;
+; LPM_WIDTHP                                     ; 64           ; Untyped             ;
+; LPM_WIDTHR                                     ; 64           ; Untyped             ;
+; LPM_WIDTHS                                     ; 1            ; Untyped             ;
+; LPM_REPRESENTATION                             ; SIGNED       ; Untyped             ;
+; LPM_PIPELINE                                   ; 0            ; Untyped             ;
+; LATENCY                                        ; 0            ; Untyped             ;
+; INPUT_A_IS_CONSTANT                            ; NO           ; Untyped             ;
+; INPUT_B_IS_CONSTANT                            ; NO           ; Untyped             ;
+; USE_EAB                                        ; OFF          ; Untyped             ;
+; MAXIMIZE_SPEED                                 ; 5            ; Untyped             ;
+; DEVICE_FAMILY                                  ; Cyclone IV E ; Untyped             ;
+; CARRY_CHAIN                                    ; MANUAL       ; Untyped             ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT          ; TECH_MAPPER_APEX20K ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO         ; Untyped             ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0            ; Untyped             ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0            ; Untyped             ;
+; CBXI_PARAMETER                                 ; mult_46t     ; Untyped             ;
+; INPUT_A_FIXED_VALUE                            ; Bx           ; Untyped             ;
+; INPUT_B_FIXED_VALUE                            ; Bx           ; Untyped             ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF          ; Untyped             ;
++------------------------------------------------+--------------+---------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: cpu:cpu|alu:alu2|lpm_mult:Mult0    ;
++------------------------------------------------+--------------+---------------------+
+; Parameter Name                                 ; Value        ; Type                ;
++------------------------------------------------+--------------+---------------------+
+; AUTO_CARRY_CHAINS                              ; ON           ; AUTO_CARRY          ;
+; IGNORE_CARRY_BUFFERS                           ; OFF          ; IGNORE_CARRY        ;
+; AUTO_CASCADE_CHAINS                            ; ON           ; AUTO_CASCADE        ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF          ; IGNORE_CASCADE      ;
+; LPM_WIDTHA                                     ; 32           ; Untyped             ;
+; LPM_WIDTHB                                     ; 32           ; Untyped             ;
+; LPM_WIDTHP                                     ; 64           ; Untyped             ;
+; LPM_WIDTHR                                     ; 64           ; Untyped             ;
+; LPM_WIDTHS                                     ; 1            ; Untyped             ;
+; LPM_REPRESENTATION                             ; UNSIGNED     ; Untyped             ;
+; LPM_PIPELINE                                   ; 0            ; Untyped             ;
+; LATENCY                                        ; 0            ; Untyped             ;
+; INPUT_A_IS_CONSTANT                            ; NO           ; Untyped             ;
+; INPUT_B_IS_CONSTANT                            ; NO           ; Untyped             ;
+; USE_EAB                                        ; OFF          ; Untyped             ;
+; MAXIMIZE_SPEED                                 ; 5            ; Untyped             ;
+; DEVICE_FAMILY                                  ; Cyclone IV E ; Untyped             ;
+; CARRY_CHAIN                                    ; MANUAL       ; Untyped             ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT          ; TECH_MAPPER_APEX20K ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO         ; Untyped             ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0            ; Untyped             ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0            ; Untyped             ;
+; CBXI_PARAMETER                                 ; mult_7dt     ; Untyped             ;
+; INPUT_A_FIXED_VALUE                            ; Bx           ; Untyped             ;
+; INPUT_B_FIXED_VALUE                            ; Bx           ; Untyped             ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF          ; Untyped             ;
++------------------------------------------------+--------------+---------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                          ;
++---------------------------------------+---------------------------------+
+; Name                                  ; Value                           ;
++---------------------------------------+---------------------------------+
+; Number of entity instances            ; 4                               ;
+; Entity Instance                       ; cpu:cpu|alu:alu|lpm_mult:Mult1  ;
+;     -- LPM_WIDTHA                     ; 32                              ;
+;     -- LPM_WIDTHB                     ; 32                              ;
+;     -- LPM_WIDTHP                     ; 64                              ;
+;     -- LPM_REPRESENTATION             ; SIGNED                          ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                              ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                              ;
+;     -- USE_EAB                        ; OFF                             ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                              ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                              ;
+; Entity Instance                       ; cpu:cpu|alu:alu|lpm_mult:Mult0  ;
+;     -- LPM_WIDTHA                     ; 32                              ;
+;     -- LPM_WIDTHB                     ; 32                              ;
+;     -- LPM_WIDTHP                     ; 64                              ;
+;     -- LPM_REPRESENTATION             ; UNSIGNED                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                              ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                              ;
+;     -- USE_EAB                        ; OFF                             ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                              ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                              ;
+; Entity Instance                       ; cpu:cpu|alu:alu2|lpm_mult:Mult1 ;
+;     -- LPM_WIDTHA                     ; 32                              ;
+;     -- LPM_WIDTHB                     ; 32                              ;
+;     -- LPM_WIDTHP                     ; 64                              ;
+;     -- LPM_REPRESENTATION             ; SIGNED                          ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                              ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                              ;
+;     -- USE_EAB                        ; OFF                             ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                              ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                              ;
+; Entity Instance                       ; cpu:cpu|alu:alu2|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 32                              ;
+;     -- LPM_WIDTHB                     ; 32                              ;
+;     -- LPM_WIDTHP                     ; 64                              ;
+;     -- LPM_REPRESENTATION             ; UNSIGNED                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                              ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                              ;
+;     -- USE_EAB                        ; OFF                             ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                              ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                              ;
++---------------------------------------+---------------------------------+
 
 
 +----------------------------------------------------------------------------------------------------------------+
@@ -636,25 +662,26 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
 ; boundary_port         ; 108                         ;
-; cycloneiii_ff         ; 1242                        ;
+; cycloneiii_ff         ; 1316                        ;
 ;     ENA               ; 1068                        ;
-;     SCLR              ; 33                          ;
-;     plain             ; 141                         ;
-; cycloneiii_lcell_comb ; 2965                        ;
-;     arith             ; 356                         ;
-;         2 data inputs ; 69                          ;
-;         3 data inputs ; 287                         ;
-;     normal            ; 2609                        ;
-;         0 data inputs ; 3                           ;
-;         1 data inputs ; 13                          ;
-;         2 data inputs ; 86                          ;
-;         3 data inputs ; 282                         ;
-;         4 data inputs ; 2225                        ;
-; cycloneiii_mac_mult   ; 8                           ;
-; cycloneiii_mac_out    ; 8                           ;
+;     SCLR              ; 49                          ;
+;     SLD               ; 5                           ;
+;     plain             ; 194                         ;
+; cycloneiii_lcell_comb ; 6463                        ;
+;     arith             ; 647                         ;
+;         2 data inputs ; 107                         ;
+;         3 data inputs ; 540                         ;
+;     normal            ; 5816                        ;
+;         0 data inputs ; 5                           ;
+;         1 data inputs ; 15                          ;
+;         2 data inputs ; 95                          ;
+;         3 data inputs ; 653                         ;
+;         4 data inputs ; 5048                        ;
+; cycloneiii_mac_mult   ; 16                          ;
+; cycloneiii_mac_out    ; 16                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 24.60                       ;
-; Average LUT depth     ; 18.49                       ;
+; Max LUT depth         ; 25.80                       ;
+; Average LUT depth     ; 14.87                       ;
 +-----------------------+-----------------------------+
 
 
@@ -663,7 +690,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:07     ;
+; Top            ; 00:00:12     ;
 +----------------+--------------+
 
 
@@ -673,7 +700,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 18.1.0 Build 625 09/12/2018 SJ Standard Edition
-    Info: Processing started: Wed Dec  2 16:48:33 2026
+    Info: Processing started: Wed Dec  2 18:37:18 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE2_115 -c DE2_115
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
@@ -688,7 +715,7 @@ Warning (10275): Verilog HDL Module Instantiation warning at cpu.sv(198): ignore
 Warning (12125): Using design file cpu.sv, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: cpu File: /acct/dm99/csce_611/lab5/lab_riuj/cpu.sv Line: 1
 Info (12128): Elaborating entity "cpu" for hierarchy "cpu:cpu" File: /acct/dm99/csce_611/lab5/lab_riuj/top.sv Line: 60
-Warning (10850): Verilog HDL warning at cpu.sv(4): number of words (47) in memory file does not match the number of elements in the address range [0:2047] File: /acct/dm99/csce_611/lab5/lab_riuj/cpu.sv Line: 4
+Warning (10850): Verilog HDL warning at cpu.sv(4): number of words (36) in memory file does not match the number of elements in the address range [0:2047] File: /acct/dm99/csce_611/lab5/lab_riuj/cpu.sv Line: 4
 Warning (10030): Net "instruction_mem.data_a" at cpu.sv(2) has no driver or initial value, using a default initial value '0' File: /acct/dm99/csce_611/lab5/lab_riuj/cpu.sv Line: 2
 Warning (10030): Net "instruction_mem.waddr_a" at cpu.sv(2) has no driver or initial value, using a default initial value '0' File: /acct/dm99/csce_611/lab5/lab_riuj/cpu.sv Line: 2
 Warning (10030): Net "instruction_mem.we_a" at cpu.sv(2) has no driver or initial value, using a default initial value '0' File: /acct/dm99/csce_611/lab5/lab_riuj/cpu.sv Line: 2
@@ -713,9 +740,11 @@ Info (12128): Elaborating entity "alu" for hierarchy "cpu:cpu|alu:alu" File: /ac
 Warning (10036): Verilog HDL or VHDL warning at alu.sv(15): object "mullu" assigned a value but never read File: /acct/dm99/csce_611/lab5/lab_riuj/alu.sv Line: 15
 Info (12128): Elaborating entity "hexdriver" for hierarchy "hexdriver:driver1" File: /acct/dm99/csce_611/lab5/lab_riuj/top.sv Line: 63
 Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "/acct/dm99/csce_611/lab5/lab_riuj/db/DE2_115.ram0_cpu_1987c.hdl.mif" contains "don't care" values -- overwriting them with 0s
-Info (278001): Inferred 2 megafunctions from design logic
+Info (278001): Inferred 4 megafunctions from design logic
     Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "cpu:cpu|alu:alu|Mult1" File: /acct/dm99/csce_611/lab5/lab_riuj/alu.sv Line: 22
     Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "cpu:cpu|alu:alu|Mult0" File: /acct/dm99/csce_611/lab5/lab_riuj/alu.sv Line: 21
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "cpu:cpu|alu:alu2|Mult1" File: /acct/dm99/csce_611/lab5/lab_riuj/alu.sv Line: 22
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "cpu:cpu|alu:alu2|Mult0" File: /acct/dm99/csce_611/lab5/lab_riuj/alu.sv Line: 21
 Info (12130): Elaborated megafunction instantiation "cpu:cpu|alu:alu|lpm_mult:Mult1" File: /acct/dm99/csce_611/lab5/lab_riuj/alu.sv Line: 22
 Info (12133): Instantiated megafunction "cpu:cpu|alu:alu|lpm_mult:Mult1" with the following parameter: File: /acct/dm99/csce_611/lab5/lab_riuj/alu.sv Line: 22
     Info (12134): Parameter "LPM_WIDTHA" = "32"
@@ -742,8 +771,8 @@ Info (12133): Instantiated megafunction "cpu:cpu|alu:alu|lpm_mult:Mult0" with th
     Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
 Info (12021): Found 1 design units, including 1 entities, in source file db/mult_7dt.tdf
     Info (12023): Found entity 1: mult_7dt File: /acct/dm99/csce_611/lab5/lab_riuj/db/mult_7dt.tdf Line: 30
-Info (13014): Ignored 456 buffer(s)
-    Info (13019): Ignored 456 SOFT buffer(s)
+Info (13014): Ignored 912 buffer(s)
+    Info (13019): Ignored 912 SOFT buffer(s)
 Warning (13024): Output pins are stuck at VCC or GND
     Warning (13410): Pin "LEDG[8]" is stuck at GND File: /acct/dm99/csce_611/lab5/lab_riuj/top.sv Line: 14
 Info (286030): Timing-Driven Synthesis is running
@@ -755,15 +784,15 @@ Warning (21074): Design contains 5 input pin(s) that do not drive logic
     Warning (15610): No output dependent on input pin "KEY[1]" File: /acct/dm99/csce_611/lab5/lab_riuj/top.sv Line: 18
     Warning (15610): No output dependent on input pin "KEY[2]" File: /acct/dm99/csce_611/lab5/lab_riuj/top.sv Line: 18
     Warning (15610): No output dependent on input pin "KEY[3]" File: /acct/dm99/csce_611/lab5/lab_riuj/top.sv Line: 18
-Info (21057): Implemented 4189 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 7244 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 25 input pins
     Info (21059): Implemented 83 output pins
-    Info (21061): Implemented 4065 logic cells
-    Info (21062): Implemented 16 DSP elements
+    Info (21061): Implemented 7104 logic cells
+    Info (21062): Implemented 32 DSP elements
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 29 warnings
-    Info: Peak virtual memory: 1024 megabytes
-    Info: Processing ended: Wed Dec  2 16:48:49 2026
-    Info: Elapsed time: 00:00:16
-    Info: Total CPU time (on all processors): 00:00:24
+    Info: Peak virtual memory: 1042 megabytes
+    Info: Processing ended: Wed Dec  2 18:37:39 2026
+    Info: Elapsed time: 00:00:21
+    Info: Total CPU time (on all processors): 00:00:28
 
 

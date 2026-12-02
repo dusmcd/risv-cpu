@@ -38,22 +38,22 @@ always_comb begin
 
 	if (readaddr1 == 5'd0) readdata1 = 32'd0;
 	else if (we && readaddr1 == writeaddr) readdata1 = writedata;
-  else if (we && readaddr1 == writeaddr2) readdata1 = writedata2;
+  else if (we2 && readaddr1 == writeaddr2) readdata1 = writedata2;
 	else readdata1 = mem[readaddr1];
 
 	if (readaddr2 == 5'd0) readdata2 = 32'd0;
 	else if (we && readaddr2 == writeaddr) readdata2 = writedata;
-	else if (we && readaddr2 == writeaddr2) readdata2 = writedata2;
+	else if (we2 && readaddr2 == writeaddr2) readdata2 = writedata2;
 	else readdata2 = mem[readaddr2];
 
 	if (readaddr3 == 5'd0) readdata3 = 32'd0;
   else if (we && readaddr3 == writeaddr) readdata3 = writedata;
-	else if (we && readaddr3 == writeaddr2) readdata3 = writedata2;
+	else if (we2 && readaddr3 == writeaddr2) readdata3 = writedata2;
 	else readdata3 = mem[readaddr3];
 
 	if (readaddr4 == 5'd0) readdata4 = 32'd0;
   else if (we && readaddr4 == writeaddr) readdata4 = writedata;
-	else if (we && readaddr4 == writeaddr2) readdata4 = writedata2;
+	else if (we2 && readaddr4 == writeaddr2) readdata4 = writedata2;
 	else readdata4 = mem[readaddr4];
 
 
